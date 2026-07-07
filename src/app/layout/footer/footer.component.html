@@ -1,0 +1,53 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-col footer-col--brand">
+      <a routerLink="/" class="footer-brand">
+        <span class="footer-brand__mark">DC</span>
+        <span>Dragonfly Contractors</span>
+      </a>
+      <p>
+        Reliable contracting, maintenance, repair and renovation services for residential, commercial and
+        managed properties across Gauteng since {{ business.foundedYear }}.
+      </p>
+      <a class="whatsapp-link" [href]="business.whatsappHrefWithMessage" target="_blank" rel="noopener">
+        Chat with us on WhatsApp
+      </a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Services</h3>
+      <ul>
+        @for (service of services; track service.slug) {
+          <li><a [routerLink]="['/services', service.slug]">{{ service.name }}</a></li>
+        }
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Company</h3>
+      <ul>
+        <li><a routerLink="/about">About Us</a></li>
+        <li><a routerLink="/projects">Projects &amp; Clients</a></li>
+        <li><a routerLink="/services">All Services</a></li>
+        <li><a routerLink="/contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Get In Touch</h3>
+      <ul class="contact-list">
+        <li><a [href]="business.phoneHref">{{ business.phoneDisplay }}</a></li>
+        <li><a [href]="'mailto:' + business.email">{{ business.email }}</a></li>
+        <li>{{ business.addressLocality }}, {{ business.addressRegion }}</li>
+        <li>Servicing all of {{ business.serviceArea }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom__inner">
+      <span>&copy; {{ year }} Dragonfly Contractors. All rights reserved.</span>
+      <span>Multi-trade contracting &amp; maintenance in Gauteng.</span>
+    </div>
+  </div>
+</footer>

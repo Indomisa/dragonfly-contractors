@@ -1,0 +1,16 @@
+.not-found {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+
+.not-found .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.not-found .btn-row {
+  justify-content: center;
+}

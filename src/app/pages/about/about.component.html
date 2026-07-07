@@ -1,0 +1,60 @@
+<section class="section page-hero">
+  <div class="container">
+    <span class="eyebrow">About Us</span>
+    <h1>Built On Site, Not In A Boardroom</h1>
+    <p class="lead">
+      Dragonfly Contractors has been in operation since {{ business.foundedYear }}, growing from live
+      residential maintenance work into a trusted multi-trade contractor for managed properties across
+      Gauteng.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Our History</h2>
+    <div class="timeline">
+      @for (item of timeline; track item.title) {
+        <div class="timeline__item">
+          <span class="timeline__year">{{ item.year }}</span>
+          <div>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <span class="eyebrow">What Drives Us</span>
+    <h2>Quality, Practicality, Responsiveness, Professionalism</h2>
+    <p class="lead">
+      We've built our reputation on quality workmanship, practical solutions, responsive service and
+      professional conduct on every job.
+    </p>
+    <div class="grid grid--4">
+      @for (value of values; track value.title) {
+        <div class="card">
+          <h3>{{ value.title }}</h3>
+          <p>{{ value.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--navy cta">
+  <div class="container cta__inner">
+    <div>
+      <h2>Work With A Contractor Who Understands Managed Properties</h2>
+      <p>Get in touch to discuss your next renovation, repair or maintenance project.</p>
+    </div>
+    <div class="btn-row">
+      <a routerLink="/contact" class="btn btn--primary">Contact Us</a>
+      <a routerLink="/projects" class="btn btn--outline">Our Projects &amp; Clients</a>
+    </div>
+  </div>
+</section>

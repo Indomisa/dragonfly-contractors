@@ -1,0 +1,65 @@
+.service-hero__inner {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.service-hero__icon {
+  width: 160px;
+  height: 160px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--color-navy);
+  color: var(--color-amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.75rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.service-detail-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.service-detail-main h2 {
+  margin-top: 1.5rem;
+}
+
+.service-detail-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: sticky;
+  top: 100px;
+}
+
+.contact-card p {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 900px) {
+  .service-hero__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .service-hero__icon {
+    margin: 0;
+    width: 110px;
+    height: 110px;
+    padding: 1.9rem;
+  }
+
+  .service-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-detail-aside {
+    position: static;
+  }
+}

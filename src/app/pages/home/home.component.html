@@ -1,0 +1,112 @@
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <span class="eyebrow">Trusted Since {{ business.foundedYear }}</span>
+      <h1>Renovations, Maintenance &amp; Multi-Trade Contracting in Gauteng</h1>
+      <p class="lead">
+        Reliable contracting, maintenance, repair and renovation services for residential, commercial and
+        managed properties. One contractor, every trade — painting, plumbing, paving, fencing,
+        waterproofing, roofing, carpentry and general repairs.
+      </p>
+      <div class="btn-row">
+        <a routerLink="/contact" class="btn btn--primary">Get a Free Quote</a>
+        <a [href]="business.whatsappHrefWithMessage" target="_blank" rel="noopener" class="btn btn--whatsapp">
+          WhatsApp Us
+        </a>
+      </div>
+      <div class="hero__stats">
+        <div>
+          <strong>{{ business.foundedYear }}</strong>
+          <span>Established</span>
+        </div>
+        <div>
+          <strong>9+</strong>
+          <span>Trades Under One Roof</span>
+        </div>
+        <div>
+          <strong>Gauteng</strong>
+          <span>Wide Coverage</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__panel" aria-hidden="true">
+      <div class="hero__panel-icon"><app-trade-icon icon="renovation" /></div>
+      <div class="hero__panel-icon hero__panel-icon--alt"><app-trade-icon icon="roofing" /></div>
+      <div class="hero__panel-icon hero__panel-icon--alt2"><app-trade-icon icon="plumbing" /></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <span class="eyebrow">What We Do</span>
+    <h2>Multi-Trade Maintenance &amp; Contracting</h2>
+    <p class="lead">
+      From a single repair to a full renovation, we cover the trades that keep residential and commercial
+      properties running.
+    </p>
+    <div class="grid grid--3 services-grid">
+      @for (service of services; track service.slug) {
+        <a [routerLink]="['/services', service.slug]" class="service-card">
+          <div class="service-card__icon"><app-trade-icon [icon]="service.icon" /></div>
+          <h3>{{ service.name }}</h3>
+          <p>{{ service.shortDescription }}</p>
+          <span class="service-card__link">Learn more &rarr;</span>
+        </a>
+      }
+    </div>
+    <div class="btn-row">
+      <a routerLink="/services" class="btn btn--dark">View All Services</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <span class="eyebrow">Why Dragonfly Contractors</span>
+    <h2>Built On Quality, Practicality And Trust</h2>
+    <div class="grid grid--4">
+      @for (item of valueProps; track item.title) {
+        <div class="card">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <span class="eyebrow">Trusted By</span>
+    <h2>Property Partners &amp; Managed Portfolios</h2>
+    <p class="lead">
+      We support managed residential and commercial sites across Gauteng, working directly with property
+      partners and portfolios.
+    </p>
+    <div class="grid grid--3">
+      @for (client of clients; track client.name) {
+        <div class="card client-card">
+          <h3>{{ client.name }}</h3>
+          <p>{{ client.description }}</p>
+        </div>
+      }
+    </div>
+    <div class="btn-row">
+      <a routerLink="/projects" class="btn btn--outline btn--outline-dark">See Our Projects &amp; Clients</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--navy cta">
+  <div class="container cta__inner">
+    <div>
+      <h2>Need A Reliable Contractor For Your Property?</h2>
+      <p>Get a straightforward quote for your renovation, repair or maintenance job in Gauteng.</p>
+    </div>
+    <div class="btn-row">
+      <a routerLink="/contact" class="btn btn--primary">Request a Quote</a>
+      <a [href]="business.phoneHref" class="btn btn--outline">Call {{ business.phoneDisplay }}</a>
+    </div>
+  </div>
+</section>

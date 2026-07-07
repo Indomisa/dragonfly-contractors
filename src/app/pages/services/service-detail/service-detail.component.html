@@ -1,0 +1,69 @@
+@if (service) {
+  <section class="section page-hero service-hero">
+    <div class="container service-hero__inner">
+      <div>
+        <a routerLink="/services" class="back-link">&larr; All Services</a>
+        <span class="eyebrow">{{ service.name }}</span>
+        <h1>{{ service.heroTagline }}</h1>
+        <p class="lead">{{ service.shortDescription }}</p>
+        <div class="btn-row">
+          <a routerLink="/contact" class="btn btn--primary">Get a Free Quote</a>
+          <a [href]="business.whatsappHrefWithMessage" target="_blank" rel="noopener" class="btn btn--whatsapp">
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+      <div class="service-hero__icon"><app-trade-icon [icon]="service.icon" /></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container service-detail-grid">
+      <div class="service-detail-main">
+        @for (paragraph of service.intro; track paragraph) {
+          <p>{{ paragraph }}</p>
+        }
+
+        <h2>What This Covers</h2>
+        <ul class="check-list">
+          @for (item of service.whatWeDo; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </div>
+
+      <aside class="service-detail-aside">
+        <div class="card">
+          <h3>Why Choose Dragonfly Contractors</h3>
+          <ul class="check-list">
+            @for (item of service.whyChooseUs; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+        <div class="card contact-card">
+          <h3>Ready To Get Started?</h3>
+          <p>Call, WhatsApp or send a quote request and we'll come back to you promptly.</p>
+          <a [href]="business.phoneHref" class="btn btn--dark btn--block">Call {{ business.phoneDisplay }}</a>
+          <a routerLink="/contact" class="btn btn--outline-dark btn--block">Request a Quote</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <span class="eyebrow">Related Services</span>
+      <h2>Other Trades We Cover</h2>
+      <div class="grid grid--4">
+        @for (other of otherServices(); track other.slug) {
+          <a [routerLink]="['/services', other.slug]" class="service-card">
+            <div class="service-card__icon"><app-trade-icon [icon]="other.icon" /></div>
+            <h3>{{ other.name }}</h3>
+            <span class="service-card__link">Learn more &rarr;</span>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+}

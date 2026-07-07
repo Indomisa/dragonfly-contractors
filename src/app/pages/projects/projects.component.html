@@ -1,0 +1,54 @@
+<section class="section page-hero">
+  <div class="container">
+    <span class="eyebrow">Projects &amp; Clients</span>
+    <h1>Trusted By Property Partners Across Gauteng</h1>
+    <p class="lead">
+      We support managed residential and commercial sites across Gauteng, working directly with property
+      partners and portfolios on ongoing maintenance, repairs and renovation projects.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid--3">
+      @for (client of clients; track client.name) {
+        <div class="card client-card">
+          <h3>{{ client.name }}</h3>
+          <p>{{ client.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <span class="eyebrow">Where We Work</span>
+    <h2>Property Types We Support</h2>
+    <p class="lead">
+      From single residential jobs to full portfolios managed by agents and body corporates, our multi-trade
+      teams are set up to handle live, occupied sites.
+    </p>
+    <ul class="check-list property-types">
+      @for (type of propertyTypes; track type) {
+        <li>{{ type }}</li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section section--navy cta">
+  <div class="container cta__inner">
+    <div>
+      <h2>Managing A Property Portfolio?</h2>
+      <p>Let's talk about a standing maintenance arrangement for your managed sites.</p>
+    </div>
+    <div class="btn-row">
+      <a routerLink="/contact" class="btn btn--primary">Contact Us</a>
+      <a [href]="business.whatsappHrefWithMessage" target="_blank" rel="noopener" class="btn btn--whatsapp">
+        WhatsApp Us
+      </a>
+    </div>
+  </div>
+</section>

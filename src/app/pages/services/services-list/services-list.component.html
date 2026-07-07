@@ -1,0 +1,40 @@
+<section class="section page-hero">
+  <div class="container">
+    <span class="eyebrow">Our Services</span>
+    <h1>Multi-Trade Contracting &amp; Maintenance</h1>
+    <p class="lead">
+      Dragonfly Contractors handles the full range of trades needed to keep residential, commercial and
+      managed properties in good repair — one contractor, one point of contact.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid--3 services-grid">
+      @for (service of services; track service.slug) {
+        <a [routerLink]="['/services', service.slug]" class="service-card">
+          <div class="service-card__icon"><app-trade-icon [icon]="service.icon" /></div>
+          <h3>{{ service.name }}</h3>
+          <p>{{ service.shortDescription }}</p>
+          <span class="service-card__link">Learn more &rarr;</span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--navy cta">
+  <div class="container cta__inner">
+    <div>
+      <h2>Not Sure Which Service You Need?</h2>
+      <p>Tell us what's going on and we'll advise on the right fix — no obligation.</p>
+    </div>
+    <div class="btn-row">
+      <a routerLink="/contact" class="btn btn--primary">Request a Quote</a>
+      <a [href]="business.whatsappHrefWithMessage" target="_blank" rel="noopener" class="btn btn--whatsapp">
+        WhatsApp Us
+      </a>
+    </div>
+  </div>
+</section>

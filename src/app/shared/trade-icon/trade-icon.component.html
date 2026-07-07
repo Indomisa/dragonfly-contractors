@@ -1,0 +1,61 @@
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  @switch (icon) {
+    @case ('renovation') {
+      <path d="M8 40 22 26" />
+      <path d="M25 15 33 23 21 35 13 27Z" />
+      <path d="M31 9 39 17" />
+      <path d="M27 13 35 21" />
+      <circle cx="35" cy="9" r="3" />
+    }
+    @case ('painting') {
+      <rect x="10" y="8" width="14" height="10" rx="1.5" />
+      <path d="M17 18v6a4 4 0 0 0 4 4h1a4 4 0 0 1 4 4v6" />
+      <path d="M32 34a4 4 0 1 1 8 0c0 3-4 4-4 8" />
+      <path d="M14 8V5" />
+      <path d="M20 8V5" />
+    }
+    @case ('plumbing') {
+      <path d="M24 6c6 7 10 12.5 10 18a10 10 0 0 1-20 0c0-5.5 4-11 10-18Z" />
+      <path d="M18 30a6 6 0 0 0 6 6" />
+    }
+    @case ('paving') {
+      <rect x="6" y="10" width="14" height="9" />
+      <rect x="22" y="10" width="14" height="9" />
+      <rect x="14" y="21" width="14" height="9" />
+      <rect x="30" y="21" width="12" height="9" />
+      <rect x="6" y="32" width="14" height="9" />
+      <rect x="22" y="32" width="14" height="9" />
+    }
+    @case ('fencing') {
+      <path d="M11 9 15 5 19 9v30h-8Z" />
+      <path d="M21 9 25 5 29 9v30h-8Z" />
+      <path d="M31 9 35 5 39 9v30h-8Z" />
+      <path d="M6 20h36" />
+      <path d="M6 30h36" />
+    }
+    @case ('waterproofing') {
+      <path d="M24 5c7 8 12 14.5 12 20.5a12 12 0 0 1-24 0C12 19.5 17 13 24 5Z" />
+      <path d="M18 27a6 6 0 0 0 6 6" />
+    }
+    @case ('roofing') {
+      <path d="M6 24 24 9l18 15" />
+      <path d="M11 21v18h26V21" />
+      <path d="M19 39v-9h10v9" />
+    }
+    @case ('carpentry') {
+      <rect x="6" y="21" width="36" height="6" rx="1" transform="rotate(-8 24 24)" />
+      <path d="M14 12 20 20" />
+      <path d="M30 28 36 36" />
+      <circle cx="12" cy="10" r="2.4" />
+      <circle cx="38" cy="38" r="2.4" />
+    }
+    @default {
+      <path d="M31 9 39 17" />
+      <path d="M27 13 35 21" />
+      <circle cx="35" cy="9" r="3" />
+      <path d="M8 40 22 26" />
+      <path d="M25 15 33 23 21 35 13 27Z" />
+      <path d="M15 15a5 5 0 1 1-7 7l-4 4v4h4l4-4a5 5 0 0 1 7-7Z" />
+    }
+  }
+</svg>
