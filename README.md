@@ -32,6 +32,26 @@ per-page `<title>`, meta description, canonical URL and JSON-LD.
 Handled automatically by [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) on every push to
 `main`. It builds the site and publishes `dist/dragonfly-contractors/browser` via GitHub Pages.
 
+### If the deployed URL changes
+
+Angular bakes the site's base path into every prerendered page at build time (every asset path and every
+internal link), so it must exactly match where the site is actually served from. There is **one line to
+edit** — the `BASE_HREF` value near the top of
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
+
+```yaml
+env:
+  BASE_HREF: /dragonfly-contractors/
+```
+
+- Served from a GitHub Pages **project site** (`https://<user>.github.io/<repo>/`) → `/<repo>/`
+  (e.g. `/dragonfly-contractors/`, matching the current `indomisa/dragonfly-contractors` repo).
+- Served from the **custom domain at its root** (`https://dragonflycontractors.com/`) → `/`.
+
+Change that one value, push to `main`, and the next deploy will rebuild with the correct base path — no
+other file needs to change. (`public/404.html`'s "Back to Home" link auto-detects the right path at
+runtime, so it doesn't need updating either.)
+
 **One-time setup required in the GitHub repo:**
 
 1. Go to **Settings → Pages** and set **Source** to "GitHub Actions".
